@@ -1,0 +1,52 @@
+1.What is the difference between forEach and for...of? When would you use each?
+
+==>for...of is a statment used to make a loop and can be used with any iterable we can use break and continue it has more general use compared to foreach
+while forEach() is a method that can only be used on collections we define like arrays and nodelists , it takes arguments and it can not contanin break or continue.
+
+
+2.What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples.
+==> hoisting is a javascript behavior where javascript moves functions ,classes
+ ,variables to the top of the scope before execution which let elements to be used even before decleration,
+  only the decleration of var is hoisted so the variable is declared as "undefined" at first 
+
+example 1:
+console.log(a); 
+var a = 5;
+
+
+example 2:
+sayHi(); 
+
+function sayHi() {
+    console.log("Hello!");
+}
+
+
+while TDZ (temporal dead zone) it is the place where let and const variables exists but cannot be accessed , TDZ begins at the start of the block scope and ends when the variable is initialized 
+examples :
+ console.log(x); (ReferenceError (TDZ))
+let x = 10;
+
+3.What are the main differences between == and ===?
+==> (==) is a comparison operator that checks for equality of values after performing type coercion if the types are different.
+example:  
+5 == '5' // true
+while (===) is a strict comparison operator that checks for both value and type equality without performing type coercion.
+example:
+5 === '5' // false
+
+4.Explain how try-catch works and why it is important in async operations.
+
+==> try-catch is a mechanism in javascript used for error handling. The code that may throw an error is placed inside the try block. if an error occurs, the control is transferred to the catch block, where the error can be handled gracefully without crashing the program. This is especially important in asynchronous operations, Using try-catch allows developers to manage these errors effectively and provide fallback mechanisms or user notifications.
+
+5.What’s the difference between type conversion and coercion? Provide examples of each.
+
+==> Type conversion is the explicit process of converting a value from one type to another using functions or methods.
+For example:
+let num = "123";
+let convertedNum = Number(num); //explicit conversion from string to number
+
+while Type coercion is the implicit conversion that JavaScript performs automatically when it encounters different types in operations.
+For example:
+let result = '5' + 10; // implicit coercion, '5' is
+  converted to string, result is '510'
